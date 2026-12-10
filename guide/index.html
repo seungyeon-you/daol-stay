@@ -10,8 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Gowun+Dodum&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/daynight.js"></script>
 <style>
 html[data-lang="ko"] .en, html[data-lang="en"] .ko{display:none!important}
+html[data-time="night"] .day-only, html:not([data-time="night"]) .night-only{display:none!important}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 body{word-break:keep-all;overflow-wrap:anywhere}
 
@@ -211,7 +213,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 
       <h3><span class="ko">건물 안으로 들어오기</span><span class="en">Getting inside</span></h3>
       <div class="figs">
-        <figure><img src="../photos/route_seocho_10.jpg" alt="" loading="lazy"><figcaption><span class="ko">복도를 따라 로비로</span><span class="en">Follow the corridor to the lobby</span></figcaption></figure>
+        <figure><img class="day-only" src="../photos/entrance_gate_day.jpg" alt="" loading="lazy"><img class="night-only" src="../photos/entrance_gate_night.jpg" alt="" loading="lazy"><figcaption><span class="ko">‘다올’ 간판 옆 복도를 따라 로비로</span><span class="en">Follow the corridor by the “다올” sign to the lobby</span></figcaption></figure>
         <figure><img src="../photos/route_seocho_11.jpg" alt="" loading="lazy"><figcaption><span class="ko">301호 현관문</span><span class="en">The door of Room 301</span></figcaption></figure>
       </div>
       <ol>

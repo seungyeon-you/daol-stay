@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Gowun+Dodum&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/daynight.js"></script>
 <style>
 /* intro */
 .intro{padding:28px 0 0}
@@ -241,6 +242,12 @@ const STAGE_IN = {photos:["seocho_10","seocho_11"],
   zh:["沿照片中的走廊进入大楼大厅。","大厅从2层开始，请到301号。","大门密码请查看爱彼迎消息。"],
   ja:["写真の通路に沿って建物のロビーへ。","ロビーは2階からです。301号室へどうぞ。","玄関の暗証番号はAirbnbのメッセージをご確認ください。"]}};
 
+/* 입구 사진은 서울 기준 낮/밤에 맞춰 바꿔 보여 준다: assets/daynight.js */
+function photoSrc(ph){
+  if(ph==="seocho_10") return window.DAOL_NIGHT ? "../photos/entrance_gate_night.jpg" : "../photos/entrance_gate_day.jpg";
+  return `../photos/route_${ph}.jpg`;
+}
+
 const ROUTES = {
  seocho:[
   {photos:["seocho_01","seocho_02","seocho_03"],
@@ -419,7 +426,7 @@ function renderRoute(t){
   document.querySelectorAll("#routeTabs button").forEach(b=>b.addEventListener("click",()=>{ route=b.dataset.route; renderRoute(UI[lang]); }));
   $("#stages").innerHTML = ROUTES[route].map((s,i)=>`<div class="stage">
     <div class="stage-head"><i>${i+1}</i><h3>${esc(t.stageTitles[i])}</h3></div>
-    <div class="strip">${s.photos.map((ph,j)=>`<figure><img src="../photos/route_${ph}.jpg" alt="${esc(s.steps[lang][j]||"")}" loading="lazy"><figcaption><b>${j+1}</b>${esc(s.steps[lang][j]||"")}</figcaption></figure>`).join("")}</div>
+    <div class="strip">${s.photos.map((ph,j)=>`<figure><img src="${photoSrc(ph)}" alt="${esc(s.steps[lang][j]||"")}" loading="lazy"><figcaption><b>${j+1}</b>${esc(s.steps[lang][j]||"")}</figcaption></figure>`).join("")}</div>
   </div>`).join("");
 }
 
